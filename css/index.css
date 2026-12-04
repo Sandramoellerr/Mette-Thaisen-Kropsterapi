@@ -17,8 +17,12 @@
 
 /* Hero'en har selv 3.5rem luft under sig. Den trækkes tilbage her,
    så Om mig-båndet sidder helt op ad hero'en (og hero'en ikke skal røres). */
-main .hero + section {
-  margin-top: -3.5rem;
+/* Kun på store skærme: på mobil/tablet slutter hero'en med knappen,
+   og den skal have luft under sig. */
+@media (min-width: 1000px) {
+  main .hero + section {
+    margin-top: -3.5rem;
+  }
 }
 
 /* ============================================================

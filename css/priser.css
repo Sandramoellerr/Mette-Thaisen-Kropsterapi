@@ -138,6 +138,11 @@ main .sidebanner {
   margin-inline: 0;
 }
 
+/* To noter under hinanden hører sammen, så de står tæt */
+.pris-note + .pris-note {
+  margin-top: 0.4rem;
+}
+
 /* "Individuel behandling" er et lyseblåt bånd (som "Et forløb hos mig" på
    forsiden) med hvide kort. Sektions-reglen i base.css giver bredde og luft. */
 .individuel {

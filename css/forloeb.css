@@ -132,6 +132,30 @@
   font-size: var(--fs-small);
 }
 
+/* Kun mobil: seks ens blokke under hinanden bliver lange og ensformige.
+   Afstandene strammes op, og gruppe 2 får en rolig creme-flade i
+   stedet for den grå streg, så siden får en rytme: hvid – creme – hvid. */
+@media (max-width: 699px) {
+  .qa-spoergsmaal + .qa-spoergsmaal {
+    margin-top: 1.8rem;
+  }
+
+  .sporgsmaal-svar details {
+    margin-top: 0.3rem;
+  }
+
+  .qa-gruppe + .qa-gruppe {
+    margin-top: 2.5rem;
+    padding-top: 0;
+    border-top: none;
+  }
+
+  .qa-gruppe:nth-of-type(2) {
+    padding-block: 2.5rem;
+    background-color: var(--lyscreme);
+  }
+}
+
 @media (min-width: 700px) {
   .sporgsmaal-svar {
     padding: var(--luft-sektion-stor) 0;

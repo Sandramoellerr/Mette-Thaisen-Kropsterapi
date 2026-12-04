@@ -12,7 +12,7 @@
   <link rel="apple-touch-icon" href="images/favicon/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link
-    href="https://fonts.googleapis.com/css2?family=Nunito:wght@300..800&family=Nunito+Sans:ital,wght@0,300..800;1,300..800&family=Alex+Brush&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,300..800;1,300..800&family=Tangerine:wght@400;700&display=swap"
     rel="stylesheet">
   <!-- Fortæller CSS, at JavaScript virker (bruges til de rolige animationer) -->
   <script>document.documentElement.classList.add("js");</script>
@@ -25,13 +25,18 @@
   <header>
     <nav>
       <a href="index.html" class="logo">
-        <img src="images/logoer/logo-lockup-blaa.png" alt="Mette Thaisen - kropsterapi">
+        <img src="images/logoer/logo_mette.svg" alt="Mette Thaisen – kropsterapi">
       </a>
 
       <!-- Vises kun på computer, se css/base.css -->
       <div class="skrivebord-links">
         <a href="manuvision.html">Manuvisions kropsterapi</a>
-        <a href="forloeb.html">Ydelser og forløb</a>
+        <div class="menu-gruppe">
+            <a href="forloeb.html">Ydelser og forløb</a>
+            <div class="undermenu">
+                <a href="priser.html">Priser</a>
+            </div>
+        </div>
         <a href="om-mig.html">Om mig</a>
         <a href="kontakt.html">Kontakt</a>
       </div>
@@ -44,6 +49,7 @@
         <div class="menu-links">
           <a href="manuvision.html">Manuvisions kropsterapi</a>
           <a href="forloeb.html">Ydelser og forløb</a>
+          <a href="priser.html" class="undermenu-link">Priser</a>
           <a href="om-mig.html">Om mig</a>
           <a href="kontakt.html">Kontakt</a>
           <a href="https://system.easypractice.net/book/mette-thaisen-kropsterapi#choose-where" target="_blank"
@@ -61,30 +67,22 @@
         <img src="images/billeder/behandling-af-ben.jpg" alt="Mette Thaisen giver en behandling i klinikken">
       </figure>
       <div class="forloeb-intro-tekst">
-        <h1>Kropsterapi med fokus på <span class="ord-fremhaevet">dig</span> som helhed</h1>
+        <h1>Kropsterapi med fokus på dig som helhed</h1>
         <p>En behandling giver dig frihed til at bearbejde det, du oplever i din krop og dit sind. Vores tanker,
-          følelser og oplevelser sætter sig i kroppen. Når du lærer at mærke og forstå kroppens signaler, bliver det
-          lettere, at give slip på det, der ikke længere gavner dig.</p>
+          følelser og oplevelser sætter sig i kroppen. Når du lærer at mærke og forstå kroppens signaler, bliver det lettere at give slip på det, der ikke længere gavner dig.</p>
         <p>Herunder kan du læse mere om, hvad du kan forvente – og hvordan et helt forløb hos mig er bygget op.</p>
       </div>
     </div>
 
-    <!-- ====== FANER TIL AT SPRINGE NED TIL EMNET ====== -->
-    <div class="faner">
-      <span>Balance</span>
-      <span>Ro</span>
-      <span>Nærvær</span>
-    </div>
 
     <!-- ====== SPØRGSMÅL OG SVAR ====== -->
     <section class="sporgsmaal-svar">
 
       <div id="balance" class="qa-gruppe">
         <div class="qa-spoergsmaal">
-          <h3>Hvad er en <span class="ord-fremhaevet">Manuvision-behandling</span>?</h3>
+          <h3>Hvad er en Manuvision-behandling?</h3>
           <p>Manuvision er en kropsterapeutisk behandlingsform, der arbejder med sammenhængen mellem krop og sind.
-            På briksen hjælper jeg dig med at mærke spændinger, du ikke har været bevidst om, og med at give slip på dem
-            i dit eget tempo</p>
+            På briksen hjælper jeg dig med at mærke spændinger, du ikke har været bevidst om, og med at give slip på dem i dit eget tempo.</p>
           <details>
             <summary>Læs mere</summary>
             <p>Jeg tilrettelægger altid behandlingen efter dét, du kommer med. Uanset om det er fysisk smerte, uro eller
@@ -93,7 +91,7 @@
         </div>
 
         <div class="qa-spoergsmaal">
-          <h3><span class="ord-fremhaevet">Første</span> behandling</h3>
+          <h3>Første behandling</h3>
           <p>Vi starter altid med en samtale, hvor du fortæller din historie, hvorfor du er kommet, og hvad du ønsker
             dig af
             forløbet. Jeg har tavshedspligt, og jo mere ærligt du kan dele om det, der fylder hos dig, jo bedre kan jeg
@@ -110,7 +108,7 @@
 
       <div id="ro" class="qa-gruppe">
         <div class="qa-spoergsmaal">
-          <h3>Hvad sker der <span class="ord-fremhaevet">under</span> en behandling hos mig?</h3>
+          <h3>Hvad sker der under en behandling hos mig?</h3>
           <p>Under behandlingen mærker vi sammen efter, hvad der sker i din krop: uro og ro, behag og ubehag. Jeg guider
             dig i dit
             åndedræt og hjælper dig med at mærke de spændinger, du møder undervejs. Vi tager det i dit tempo. Alt, hvad
@@ -118,8 +116,7 @@
             er velkomment.</p>
           <details>
             <summary>Læs mere</summary>
-            <p>Vi hænger sammen som hele mennesker – vi er ikke bare et hoved eller en krop. Det er sammenhængen her
-              imellem, jeg
+            <p>Vi hænger sammen som hele mennesker – vi er ikke bare et hoved eller en krop. Det er sammenhængen herimellem, jeg
               finder mest interessant, og det er ofte her, vi finder svarene, når vi arbejder med kroppen sammen.</p>
             <p>
 
@@ -133,9 +130,8 @@
               kropslig
               forløsning – en følelse af, at der pludselig er "hul igennem". Nogle oplever begge dele.</p>
             <p>
-              Mine klienter fortæller ofte, at de efter et par behandlinger føler sig lettere og mere i kontakt med sig
-              selv – som om
-              de finder tilbage til den, de er. Nogle bliver også fysisk ømme, lidt ligesom efter en hård træningstur.
+              Mine klienter fortæller ofte, at de efter nogle behandlinger føler sig lettere og mere i kontakt med sig
+              selv. Nogle bliver også fysisk ømme, lidt ligesom efter en hård træningstur.
               Ømheden går
               typisk over efter en dag eller to, og så vil du mærke dig selv friere. Uanset hvad du oplever efter en
               behandling, er du
@@ -144,11 +140,8 @@
         </div>
 
         <div class="qa-spoergsmaal">
-          <h3>Hvad kan du <span class="ord-fremhaevet">forvente</span> efter en behandling?</h3>
-          <p>Efter behandlingen anbefaler jeg, at du giver dig selv tid og ro <br>(hvis du har mulighed for det) <br>
-            af
-            dagen, drikker rigeligt med vand
-            og lytter til, hvad kroppen har brug for.</p>
+          <h3>Hvad kan du forvente efter en behandling?</h3>
+          <p>Efter behandlingen anbefaler jeg, at du giver dig selv tid og ro resten af dagen <br>(hvis du har mulighed for det). <br>Drik rigeligt med vand, og se, om du kan lytte ind til, hvad kroppen har brug for.</p>
           <details>
             <summary>Læs mere</summary>
             <p>Nogle føler sig lette og energiske med det samme, mens andre har brug for en stille aften. Begge dele er
@@ -159,22 +152,19 @@
 
       <div id="nerver" class="qa-gruppe">
         <div class="qa-spoergsmaal">
-          <h3>Hvilke <span class="ord-fremhaevet">reaktioner</span> kan der komme?</h3>
+          <h3>Hvilke reaktioner kan der komme?</h3>
           <p>Mange oplever en umiddelbar følelse af ro og lethed efter en behandling, mens andre først mærker en
             reaktion i dagene efter – det er helt normalt.</p>
           <details>
             <summary>Læs mere</summary>
             <p>Reaktionerne kan blandt andet være træthed, øget tørst, mild ømhed i kroppen eller en bølge af følelser,
               der dukker op. <br>
-              Det er kroppens måde at bearbejde forandringen på. Vær nysgerrig på de forandringer eller reaktioner du
-              mærker og ta'
-              endelig kontakt til mig hvis det føles utrygt eller du har spørgsmål til det du mærker, inden vi ses
-              igen..</p>
+              Det er kroppens måde at bearbejde forandringen på. Vær nysgerrig på de forandringer eller reaktioner, du mærker, og tag endelig kontakt til mig, hvis det føles utrygt, eller hvis du har spørgsmål til det, du mærker, inden vi ses igen.</p>
           </details>
         </div>
 
         <div class="qa-spoergsmaal">
-          <h3>De fysiske og følelsesmæssige <span class="ord-fremhaevet">efterreaktioner</span></h3>
+          <h3>De fysiske og følelsesmæssige efterreaktioner</h3>
           <p>Kroppen kan reagere på flere måder efter en behandling – både fysisk og følelsesmæssigt. Det er tegn på, at
             kroppen er i gang med at bearbejde og finde en ny balance.</p>
         </div>
@@ -185,7 +175,7 @@
     <!-- ====== FORLØBETS GANG ====== -->
     <section class="forloebets-gang">
       <div class="forloebets-gang-top">
-        <h2>Forløbets gang:</h2>
+        <h2>Forløbets gang</h2>
       </div>
 
       <p class="forloebets-gang-brod">Et Manuvision-forløb hos mig starter altid med en samtale. Hvad bringer dig
@@ -198,11 +188,9 @@
           <h3>Første møde</h3>
           <details>
             <summary>Læs mere</summary>
-            <p>Vi starter med en samtale, hvor du deler det, der fylder. Derefter mærker vi efter i kroppen. Vi arbejder
-              på briksen,
-              eller i en stol eller på gulvet, hvis kroppen er for sårbar til at ligge ned. Du mærker selv, om det føles
-              trygt, og om
-              det er noget for dig.</p>
+            <p>Vi starter med en samtale, hvor du deler det, der fylder. Vi arbejder primært på briksen, men føles
+              kroppen for sårbar, eller føles noget i dig meget overvældende, kan vi også arbejde siddende eller stående.
+              Vigtigst er, at du er tryg.</p>
           </details>
         </li>
         <li class="trin trin-2">
@@ -211,11 +199,13 @@
             <summary>Læs mere</summary>
             <p>Sammen finder vi ud af, hvor du er, og hvad du har brug for. Jeg underviser dig i dit nervesystem og i
               regulering, så du
-              forstår, hvad der sker i din krop.</p>
+              forstår, hvad der sker i din krop.
+              <br><br> I et forløb kan du ved behov altid ringe til mig mellem sessioner.
+            </p>
           </details>
         </li>
         <li class="trin trin-3">
-          <h3>øvelser i hverdagen</h3>
+          <h3>Øvelser i hverdagen</h3>
           <details>
             <summary>Læs mere</summary>
             <p>Jeg hjælper dig med at bruge øvelser derhjemme, for det er i hverdagen, vi for alvor flytter noget. Ikke
@@ -223,10 +213,10 @@
           </details>
         </li>
         <li class="trin trin-4">
-          <h3>udvikling og opfølgning</h3>
+          <h3>Udvikling og opfølgning</h3>
           <details>
             <summary>Læs mere</summary>
-            <p>Vi ser løbende på, hvad du mærker af ændringer. Det kan fx. være: Sover du bedre? Er du blevet bedre til
+            <p>Vi ser løbende på, hvad du mærker af ændringer. Det kan fx være: Sover du bedre? Er du blevet bedre til
               at sige fra?
               Fylder angsten mindre? Oplever du mere ro? Forløbet kan afsluttes, når du oplever mere balance, ro og
               velvære. Derefter
@@ -243,7 +233,7 @@
     <!-- ====== BOOK-BÅND: ligger lige over galleriet ====== -->
     <div class="book-band">
       <h2>Klar til at starte dit forløb?</h2>
-      <p>Book din første tid, så finder vi sammen ud af, hvad din krop har brug for.</p>
+      <p>Book din første tid, så finder vi sammen ud af, hvad du har brug for.</p>
       <a href="https://system.easypractice.net/book/mette-thaisen-kropsterapi#choose-where" target="_blank"
         rel="noopener" class="knap">Book din tid her</a>
     </div>
@@ -289,6 +279,8 @@
       </div>
 
     </section>
+
+
   </main>
 
 
@@ -296,12 +288,12 @@
 
     <div class="footer-top">
       <div class="footer-logo">
-        <img src="images/logoer/logo-lockup-hvid.png" alt="Mette Thaisen - kropsterapi">
+        <img src="images/logoer/logo-lockup-hvid.png" alt="Mette Thaisen – kropsterapi">
       </div>
 
       <div class="footer-kontakt">
         <h2>Mette Thaisen</h2>
-        <p>Manuvision kropsterapeut</p>
+        <p>Manuvision-kropsterapeut</p>
         <p><a href="tel:+4551498012"><img src="images/ikoner/telefon-hvid.png" alt="">+45 51 49 80 12</a></p>
         <p class="footer-mail"><a href="mailto:mettethaisen@gmail.com"><img src="images/ikoner/mail-hvid.png"
               alt="">mettethaisen@gmail.com</a></p>
@@ -310,9 +302,9 @@
       <div class="footer-adresse">
         <h2>Find mig her</h2>
         <p>Strandvejen 226A,<br>3070 Snekkersten</p>
-        <p>Manuvision huset, Bernhard Bangs Allé 25, 2.&nbsp;sal, 2000&nbsp;Frederiksberg</p>
+        <p>Manuvision-huset, Bernhard Bangs Allé 25, 2.&nbsp;sal, 2000&nbsp;Frederiksberg</p>
         <p><a href="https://www.instagram.com/mettethaisenkropsterapi/" target="_blank" rel="noopener">Følg med på
-            Instagram <img src="images/ikoner/instagram-hvid.png" alt="mette insta"></a>
+            Instagram <img src="images/ikoner/instagram-hvid.png" alt="Instagram"></a>
         </p>
       </div>
 

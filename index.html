@@ -17,7 +17,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Nunito:wght@300..800&family=Nunito+Sans:ital,wght@0,300..800;1,300..800&family=Alex+Brush&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,300..800;1,300..800&family=Tangerine:wght@400;700&display=swap"
         rel="stylesheet">
 
     <!-- base.css = fælles for alle sider. index.css = kun forsiden. -->
@@ -32,15 +32,21 @@
     <header>
         <nav>
             <a href="index.html" class="logo">
-                <img src="images/logoer/logo-lockup-blaa.png" alt="Mette Thaisen - kropsterapi">
+                <img src="images/logoer/logo_mette.svg" alt="Mette Thaisen – kropsterapi">
             </a>
 
             <!-- Vises kun på computer, se css/base.css -->
             <div class="skrivebord-links">
                 <a href="manuvision.html">Manuvisions kropsterapi</a>
-                <a href="forloeb.html">Ydelser og forløb</a>
+                <div class="menu-gruppe">
+                    <a href="forloeb.html">Ydelser og forløb</a>
+                    <div class="undermenu">
+                        <a href="priser.html">Priser</a>
+                    </div>
+                </div>
                 <a href="om-mig.html">Om mig</a>
                 <a href="kontakt.html">Kontakt</a>
+
             </div>
             <a href="https://system.easypractice.net/book/mette-thaisen-kropsterapi#choose-where" target="_blank"
                 rel="noopener" class="book-knap-desktop">Book</a>
@@ -51,6 +57,7 @@
                 <div class="menu-links">
                     <a href="manuvision.html">Manuvisions kropsterapi</a>
                     <a href="forloeb.html">Ydelser og forløb</a>
+                    <a href="priser.html" class="undermenu-link">Priser</a>
                     <a href="om-mig.html">Om mig</a>
                     <a href="kontakt.html">Kontakt</a>
                     <a href="https://system.easypractice.net/book/mette-thaisen-kropsterapi#choose-where"
@@ -83,8 +90,7 @@
 
                 <h2>Hvis du har fundet vej hertil, søger du sikkert mere ro og balance i din hverdag. Og du kender
                     muligvis til <span class="speciel-hero">stress,
-                        angst, despression og-
-                        eller ptsd</span>
+                        angst, depression og/eller PTSD</span>
 
                 </h2>
 
@@ -99,7 +105,7 @@
                     <li>En spændt krop, uden at du ved hvorfor</li>
 
                     <li>Svært ved at mærke efter, fordi det, du mærker, ikke føles rart at møde</li>
-                    <li>En krop, der ikke føles forbindelse til, trods gode kognitive værktøjer</li>
+                    <li>En krop, du ikke føler forbindelse til, trods gode kognitive værktøjer</li>
 
                 </ul>
                 <div class="hero-knapper">
@@ -110,15 +116,6 @@
         </div>
 
 
-        <!-- ====== ORD-BÅND: små ord om det, siden handler om ====== -->
-        <ul class="ord-baand" aria-label="Det handler om">
-            <li>Ro</li>
-            <li>Nærvær</li>
-            <li>Tryghed</li>
-            <li>Balance</li>
-            <li>Kropsbevidsthed</li>
-            <li>Nervesystem</li>
-        </ul>
 
         <!-- ====== OM MIG – kort teaser ====== -->
         <section class="billede-kort om-mig-kort">
@@ -127,7 +124,7 @@
                 <div class="kort-tekst">
                     <h2>Om mig</h2>
                     <p>Jeg hedder Mette Thaisen, jeg er 53 år og har arbejdet med Manuvision-kropsterapi i 10 år.
-                        Jeg er optaget af at hjælpe dig til ro og balance, i din krop og dit nervesystem.
+                        Jeg er optaget af at hjælpe dig til ro og balance i din krop og dit nervesystem.
                         Jeg er RAB-registreret og har klinik i Snekkersten ved Helsingør og på Frederiksberg.
 
                         <br>
@@ -157,8 +154,7 @@
                         smerter.
                         Du
                         bliver
-                        bedre til at forstå dine
-                        traumer og du får mere ro i kroppen, mere
+                        bedre til at forstå dine traumer, og du får mere ro i kroppen, mere
                         kontakt til dig selv og mere
                         frihed i livet.</p>
 
@@ -167,7 +163,7 @@
                         i tankerne, men også i
                         kroppen. <br>
                         At starte et forløb med <a href="https://manuvision.dk/hvad-er-manuvision-kropsterapi/"
-                            class="tekst-link" target="_blank" rel="noopener">Manuvision kropsterapi</a> og genskabe
+                            class="tekst-link" target="_blank" rel="noopener">Manuvision-kropsterapi</a> og genskabe
                         forbindelsen mellem krop og sind er at tage dig selv alvorligt.</p>
                 </div>
 
@@ -207,7 +203,7 @@
                     <h2>Et forløb hos mig</h2>
                     <p>Et forløb hos mig starter altid med en kort samtale. Hvad bringer dig hertil, hvad kan du mærke i
                         kroppen,
-                        og hvad håber du at opnå? Jeg tilpasser altid behandlingen efter dine behov, og guider dig trygt
+                        og hvad håber du at opnå? Jeg tilpasser altid behandlingen efter dine behov og guider dig trygt
                         gennem hele
                         forløbet – fra den første konsultation til efterbehandling.</p>
                     <a href="forloeb.html" class="knap-lys">Se hele forløbet</a>
@@ -231,24 +227,18 @@
                         <path
                             d="M50 0C40 4 34 13 34 24C34 33 40 40 48 40C55 40 60 34 60 27C60 20 55 15 49 15C48 15 47 15 46 15C47 8 52 3 58 0L50 0Z" />
                     </svg>
-                    <p>jeg kom til Mette for at få mere balance i mit nervesystem efter en længere periode med stress.
-                        Allerede i
-                        den første samtale følte jeg mig rigtig godt tilpas i vores samtale og behandlingen.</p>
+                    <p>Mette er utrolig kompetent, tillidsvækkende og rolig. Hun formår hurtigt at skabe en tryg
+                        atmosfære og hurtigt fornemme, hvad der er på spil hos en som klient.</p>
                     <details>
                         <summary>Læs mere</summary>
-                        <p>Mette er en utrolig dygtig, empatisk og nærværende behandler. Mette har en unik måde at møde
-                            dig på,
-                            hvor du er, hvordan du har det i kroppen og netop hvad du har brug for af behandling. Efter
-                            bare to
-                            behandlinger kunne jeg mærke en stor forskel, en ro og balance i kroppen som påvirkede mit
-                            sind og mine
-                            følelser positivt. Arbejdet med Mette har givet mig en indsigt i hvordan krop og sind hænger
-                            sammen, og
-                            at vi ikke kun kan tale os til at komme i balance. Mange af svarene ligger i kroppen og her
-                            kan jeg på
-                            det varmeste anbefale Mette og Manuvision teknikken.</p>
+                        <p>Jeg har ikke prøvet Manuvision før mit forløb hos Mette, men jeg vil klart anbefale det til
+                            alle, der overvejer det. Jeg
+                            går selv med en gammel PTSD-diagnose og problematikker i mit liv, som sætter sig som
+                            spændinger i kroppen, og det har kognitiv terapi ikke kunnet løse. Nogle gange giver det
+                            bare mening at starte der, hvor smerten sidder og lære sin krop at
+                            kende. Her er Mette en fantastisk guide.</p>
                     </details>
-                    <cite>— tidligere klient: Marie-Louise</cite>
+                    <cite>— Louise</cite>
                 </blockquote>
                 <blockquote>
                     <svg class="deko-citat" viewBox="0 0 60 44" width="34" height="26" fill="none"
@@ -258,18 +248,27 @@
                         <path
                             d="M50 0C40 4 34 13 34 24C34 33 40 40 48 40C55 40 60 34 60 27C60 20 55 15 49 15C48 15 47 15 46 15C47 8 52 3 58 0L50 0Z" />
                     </svg>
-                    <p>Jeg er blevet henvist til dig fra min sundhedsforsikring ….. Mit forløb ved Mette har været
-                        uovertruffet
-                        og givende på det jeg kom med…</p>
+                    <p>Min varmeste anbefaling af Mette Thaisen Kropsterapi.<br>Jeg har haft den store gave at gå i
+                        forløb hos Mette i hendes kropsterapi – og det har gjort en
+                        dyb forskel i mit liv.</p>
                     <details>
                         <summary>Læs mere</summary>
-                        <p>Mette ser det hele menneske og går ind i de ting der røre sig i det øjeblik, der opstår inden
-                            og under
-                            behandlingen. Mette er lyttende og givende og er helt tilstede under hele den tid du er i
-                            hendes hænder.
-                            Tak for at gå hos dig - De bedste anbefalinger og TAK</p>
+                        <p>Efter et biluheld bar jeg rundt på traumer, som jeg slet ikke vidste, havde sat sig så dybt i
+                            kroppen. Mette har med stor
+                            omsorg og nærvær hjulpet mig med at åbne op for det, der lå gemt – og langsomt, nænsomt og
+                            med stor respekt har vi
+                            sammen arbejdet os ind til, hvor skaden sidder – både fysisk og følelsesmæssigt – og hvad
+                            den har gjort ved mig.<br><br>Mette har skabt et trygt og tillidsfuldt rum, hvor jeg har
+                            kunnet give slip, trække vejret
+                            frit igen og være med det,
+                            der er. Hun har altid mødt mig med en særlig ro, varme og en evne til at rumme alt det, jeg
+                            kom med. Hun tilpassede hver
+                            eneste session til netop mig og mine behov – med nærvær og respekt for mine
+                            grænser.<br><br>Jeg er hende evigt taknemmelig. Tak for din omsorg, din støtte og din måde
+                            at være til stede på, Mette. Det, du gør, er ikke bare en behandling – det er en
+                            gave.<br><br>Med hele mit hjerte – tak.</p>
                     </details>
-                    <cite>— Gitte, Optometrist & Foredragsholder</cite>
+                    <cite>— Janni</cite>
                 </blockquote>
                 <blockquote>
                     <svg class="deko-citat" viewBox="0 0 60 44" width="34" height="26" fill="none"
@@ -279,19 +278,15 @@
                         <path
                             d="M50 0C40 4 34 13 34 24C34 33 40 40 48 40C55 40 60 34 60 27C60 20 55 15 49 15C48 15 47 15 46 15C47 8 52 3 58 0L50 0Z" />
                     </svg>
-                    <p>Mette har hjulpet mig igennem en stresssygemelding, og jeg er ikke i tvivl om, at det primært er
-                        mit
-                        forløb hos hende, som har gjort, at jeg nu er kommet igennem det på så god en måde, som jeg er.
-                    </p>
+                    <p>Jeg har aldrig prøvet noget, der har virket så godt som kropsterapi hos Mette.</p>
                     <details>
                         <summary>Læs mere</summary>
-                        <p>Mettes rolige og nærværende facon gav mig mulighed for at åbne for de svære følelser, som
-                            havde sat sig
-                            i mig, og hun hjalp mig med at få dem sat fri, så jeg kunne komme videre. Jeg vil varmt
-                            anbefale Mette
-                            til andre.</p>
+                        <p>Da jeg startede, var jeg meget stresset, men behandlingerne har givet mig en fantastisk ro i
+                            kroppen, som jeg ikke har oplevet før. Jeg kan kun give Mette mine varmeste anbefalinger –
+                            hun er virkelig dygtig og nærværende.</p>
                     </details>
-                    <cite>— Maja, 31 år</cite>
+
+                    <cite>— Reni</cite>
                 </blockquote>
                 <blockquote>
                     <svg class="deko-citat" viewBox="0 0 60 44" width="34" height="26" fill="none"
@@ -301,20 +296,19 @@
                         <path
                             d="M50 0C40 4 34 13 34 24C34 33 40 40 48 40C55 40 60 34 60 27C60 20 55 15 49 15C48 15 47 15 46 15C47 8 52 3 58 0L50 0Z" />
                     </svg>
-                    <p>Mit forløb hos Mette har været på i alt 10 gange henover ca. 3 måneder i foråret ifm. en stress
-                        sygemelding. Jeg har været ramt af stress før, men denne gang var jeg slået helt tilbage til
-                        ‘start’.</p>
+                    <p>Et forløb hos Mette Thaisen kan varmt anbefales herfra. Mette tilbyder Manuvision med høj
+                        faglighed og forståelse for, hvorfor kroppen reagerer, som den gør, i en presset, angstfyldt
+                        hverdag.</p>
                     <details>
                         <summary>Læs mere</summary>
-                        <p>Mette hjalp mig med at få ro på mit nervesystem, så jeg igen kunne trække vejret, mærke min
-                            krop og
-                            mine grænser og dermed også blive bedre til at sætte mine grænser. Jeg ved ikke om man kan
-                            sige jeg har
-                            ændret mig, men jeg føler jeg står et andet sted nu. Et mere ægte sted, hvor jeg bedre kan
-                            tillade det
-                            som jeg mærker.</p>
+                        <p>Mette har hjulpet mig med at få reguleret mit nervesystem, så jeg selv kan arbejde videre
+                            med strategier, vejrtrækning mm. i min dagligdag.</p>
+                        <p>Mette er ikke kun fagligt dygtig, men også rolig, nærværende, rumlig og hjertevarm.
+                            At have et forløb hos Mette har ændret mit syn og forståelse af kroppens reaktionsmønstre,
+                            men også hjulpet mig godt på
+                            vej ud af en svær tid med stress og angst. Varm anbefaling herfra.</p>
                     </details>
-                    <cite>— tidligere klient: ma</cite>
+                    <cite>— Amalie</cite>
                 </blockquote>
                 <blockquote>
                     <svg class="deko-citat" viewBox="0 0 60 44" width="34" height="26" fill="none"
@@ -324,20 +318,20 @@
                         <path
                             d="M50 0C40 4 34 13 34 24C34 33 40 40 48 40C55 40 60 34 60 27C60 20 55 15 49 15C48 15 47 15 46 15C47 8 52 3 58 0L50 0Z" />
                     </svg>
-                    <p>Kom til Mette ifm. en stresssygemelding. Har oven i stressen længe haft spændinger og ondt i
-                        nakke og
-                        skuldre -og i løbet af de første 4 gange jeg var der, med en uges interval i starten, fik jeg
-                        mere ro,
-                        bedre søvn og langsomt fortog smerterne i nakke og skuldre sig også.</p>
+                    <p>Kæmpe anbefaling!<br>Jeg har gået i terapi hos Mette, og jeg kan på det varmeste anbefale hende.
+                        Hun er helt igennem
+                        fantastisk – varm,
+                        forstående og samtidig meget professionel.</p>
                     <details>
                         <summary>Læs mere</summary>
-                        <p>I dag kommer jeg forbi, når jeg synes jeg trænger til at mærke min krop igen og komme lidt
-                            mere
-                            tilstede. Eller når det hele er blevet lidt (for) spændt igen. Jeg har det meget bedre og
-                            har fået
-                            bedre balance i mit arbejds- og privatliv efter jeg har gået til kropsterapi hos Mette.</p>
+                        <p>Hun formår virkelig at skabe et trygt rum, hvor man føler sig set og mødt. Allerede når man
+                            træder ind hos hende, mærker
+                            man den rolige og positive energi, der fylder rummet. Mit forløb hos Mette har gjort en stor
+                            forskel for min angst, og
+                            jeg er dybt taknemmelig for hendes hjælp.
+                            Tak for dig, Mette 🙏🏼</p>
                     </details>
-                    <cite>— tidligere klient: Søren</cite>
+                    <cite>— Alex</cite>
                 </blockquote>
                 <blockquote>
                     <svg class="deko-citat" viewBox="0 0 60 44" width="34" height="26" fill="none"
@@ -347,18 +341,38 @@
                         <path
                             d="M50 0C40 4 34 13 34 24C34 33 40 40 48 40C55 40 60 34 60 27C60 20 55 15 49 15C48 15 47 15 46 15C47 8 52 3 58 0L50 0Z" />
                     </svg>
-                    Jeg har gået hos Mette i over et år, og hver gang går jeg derfra lettere og mere afklaret. Hendes
-                    tilgang er
-                    faglig, varm og meget nærværende.
-                    <cite>— tidligere klient</cite>
+                    <p>Jeg har været i forløb hos Mette, og hun har været en kæmpe støtte i en tid præget af stress,
+                        sorg
+                        og livskrise.</p>
+                    <details>
+                        <summary>Læs mere</summary>
+                        <p>Hun arbejder med en enorm faglighed og dyb menneskelig indsigt – og kombinerer det med
+                            nærvær, empati og en ro, der smitter.</p>
+                        <p>På briksen skaber hun et trygt, respektfuldt rum, hvor både krop og sind får lov at lande.
+                            Jeg deltager også i hendes træning, som er lige så professionelt og kærligt guidet – og som
+                            giver ro, styrke og øget kropsbevidsthed. Mette er virkelig noget særligt, og jeg kan kun
+                            give
+                            min allervarmeste anbefaling.</p>
+                    </details>
+                    <cite>— Camilla</cite>
                 </blockquote>
             </div>
+            <!-- Link til alle Google-anmeldelser -->
+            <p class="google-anmeldelser">
+                <span class="google-stjerner" aria-hidden="true">★★★★★</span>
+                <span>Bedømt 5,0 ud af 5 på Google</span>
+                <a class="tekst-link"
+                    href="https://www.google.com/maps/search/?api=1&amp;query=Mette%20Thaisen%20kropsterapi"
+                    target="_blank" rel="noopener">Se alle anmeldelser på Google</a>
+            </p>
         </section>
         <!-- ====== BALANCE – lille "hint"-sektion, kort og billede ====== -->
         <section class="balance-teaser">
 
             <div class="balance-teaser-tekst">
-                <h2>Har du mistet <span class="ord-fremhaevet">balancen</span>?</h2>
+                <h2>Har du mistet <span
+                        class="ubalance"><span>b</span><span>a</span><span>l</span><span>a</span><span>n</span><span>c</span><span>e</span><span>n</span></span>?
+                </h2>
                 <p>Jeg hjælper dig med at finde tilbage til ro, overskud og kontakt til dig selv – i kroppen og i livet.
                 </p>
                 <a href="#et-forloeb-hos-mig" class="tekst-link tekst-link-op">Se hvordan et forløb hos mig ser ud</a>
@@ -379,11 +393,10 @@
         <!-- ====== BOOK-BÅND: ligger lige over galleriet ====== -->
         <div class="book-band">
             <h2>Klar til at starte dit forløb?</h2>
-            <p>Book din første tid, så finder vi sammen ud af, hvad din krop har brug for.</p>
+            <p>Book din første tid, så finder vi sammen ud af, hvad du har brug for.</p>
             <a href="https://system.easypractice.net/book/mette-thaisen-kropsterapi#choose-where" target="_blank"
                 rel="noopener" class="knap">Book din tid her</a>
         </div>
-
         <!-- ====== GALLERI ====== -->
         <section class="galleri">
 
@@ -432,12 +445,12 @@
 
         <div class="footer-top">
             <div class="footer-logo">
-                <img src="images/logoer/logo-lockup-hvid.png" alt="Mette Thaisen - kropsterapi">
+                <img src="images/logoer/logo-lockup-hvid.png" alt="Mette Thaisen – kropsterapi">
             </div>
 
             <div class="footer-kontakt">
                 <h2>Mette Thaisen</h2>
-                <p>Manuvision kropsterapeut</p>
+                <p>Manuvision-kropsterapeut</p>
                 <p><a href="tel:+4551498012"><img src="images/ikoner/telefon-hvid.png" alt="">+45 51 49 80 12</a></p>
                 <p class="footer-mail"><a href="mailto:mettethaisen@gmail.com"><img src="images/ikoner/mail-hvid.png"
                             alt="">mettethaisen@gmail.com</a></p>
@@ -446,9 +459,9 @@
             <div class="footer-adresse">
                 <h2>Find mig her</h2>
                 <p>Strandvejen 226A,<br>3070 Snekkersten</p>
-                <p>Manuvision huset, Bernhard Bangs Allé 25, 2.&nbsp;sal, 2000&nbsp;Frederiksberg</p>
+                <p>Manuvision-huset, Bernhard Bangs Allé 25, 2.&nbsp;sal, 2000&nbsp;Frederiksberg</p>
                 <p><a href="https://www.instagram.com/mettethaisenkropsterapi/" target="_blank" rel="noopener">Følg med
-                        på Instagram <img src="images/ikoner/instagram-hvid.png" alt="mette insta"></a>
+                        på Instagram <img src="images/ikoner/instagram-hvid.png" alt="Instagram"></a>
                 </p>
             </div>
 

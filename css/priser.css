@@ -5,18 +5,19 @@
 
    Afsnit:
    1. Topbillede
-   2. Nyhed-kort (varm introduktion)
-   3. Individuel behandling (lyseblåt bånd med hvide kort)
-   4. Vælg den pris der passer til dig (sandfarvet bånd på computer)
+   2. Introduktion
+   3. Prisoversigt (introduktion, prisoversigt og særpriser ligger
+      samlet i ét lyseblåt bånd med hvide og grønne kort)
+   4. Særpriser og forløb (ekstra afsnit inde i de hvide kort)
    5. Book din tid
    6. Betingelser for afbestilling
-   7. Fælles: sektionstitel med streger, kort-ikon
+   7. Fælles: sektionstitel
 
    SKRIFTSTØRRELSER PÅ DENNE SIDE (så det er ens overalt):
    sektionstitel   1rem   (1.15rem på computer)
    kort-overskrift 1rem
    brødtekst       0.95rem
-   pris            1.8rem  (Lora)
+   pris            1.8rem
    ============================================================ */
 
 /* ============================================================
@@ -43,74 +44,36 @@ main .sidebanner {
 }
 
 /* ============================================================
-   2. NYHED-KORT
-   Sandfarvet kort der lapper en anelse op over topbilledet
-   (negativ margin-top = kortet rykkes op over billedet).
+   2. INTRODUKTION
+   Eget sandfarvet bånd øverst, over det blå prisbånd.
    ============================================================ */
 
-.nyhed {
-  background-color: var(--sand);
-  border-radius: 9px;
-  box-shadow: 0 16px 40px rgba(63, 95, 104, 0.14);
-  padding: 2rem 1.6rem;
-  margin: -3.5rem 1.2rem 0;
-  position: relative; /* så kortet ligger OVENPÅ billedet */
+/* Introduktionen ligger i sit eget lyse bånd over det blå prisbånd */
+.pris-intro {
+  background-color: var(--sand); /* varm beige – ikke samme creme som headeren */
 }
 
-/* Lille pille-label over overskriften */
 .nyhed h1 {
   margin-top: 0;
-  font-size: var(--fs-h2); /* h1 i størrelse som sidens øvrige sektionstitler */
+  font-size: var(--fs-h2);
   margin-bottom: 1rem;
 }
 
-/* De tre punkter: én under hinanden på mobil, prik foran hvert punkt */
-.nyhed-punkter {
-  list-style: none;
-  padding: 0;
-  margin: 1.4rem 0 0;
-  display: grid;
-  gap: 0.8rem;
+/* Fra 1000px: samme størrelse som "Prisoversigt for din behandling" */
+@media (min-width: 1000px) {
+  .nyhed h1 {
+    font-size: clamp(2.1rem, 3vw, 2.7rem);
+  }
 }
 
-.nyhed-punkter li {
-  position: relative;
-  padding-left: 1.5rem;
-  font-size: var(--fs-small);
-  line-height: 1.5;
-}
-
-.nyhed-punkter li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.5em;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: var(--bordeaux);
+/* Ingen ekstra luft under sidste afsnit i boksen */
+.nyhed p:last-child {
+  margin-bottom: 0;
 }
 
 @media (min-width: 700px) {
-  .nyhed {
-    width: calc(100% - 5rem); /* 2.5rem er luft i hver side på tablet */
-    max-width: 74rem;
-    margin: -5rem auto 4rem; /* 4rem er luft ned til det blå bånd */
-    padding: 3.5rem 4rem;
-  }
-
   .nyhed p {
     max-width: 52rem;
-    margin-inline: auto;
-  }
-
-  /* Tre punkter ved siden af hinanden */
-  .nyhed-punkter {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
-    margin-top: 2rem;
-    padding-top: 1.8rem;
-    border-top: 1px solid rgba(90, 68, 50, 0.2);
   }
 }
 
@@ -151,7 +114,6 @@ main .sidebanner {
 }
 
 .pris-kort .pris-tal {
-  font-family: var(--font-overskrift);
   font-size: var(--fs-pris);
   font-weight: 600;
   margin: 0.8rem 0 1.4rem;
@@ -187,8 +149,8 @@ main .sidebanner {
 }
 
 @media (min-width: 700px) {
-  /* SUBGRID: hvert kort har 6 dele (ikon, overskrift, 2 tekstlinjer, pris,
-     knap). Kortene spænder over 6 rækker i det store grid og bruger
+  /* SUBGRID: hvert kort har op til 7 dele (overskrift, 2 tekstlinjer,
+     pris, 2 ekstra-afsnit, knap). Kortene spænder over 7 rækker og bruger
      "grid-template-rows: subgrid" = de låner forælderens rækker. Så står
      ikon, overskrift, pris og knap på præcis samme højde i begge kort,
      selv om teksten er lidt forskellig. row-gap er 0, for luften styres af
@@ -198,98 +160,53 @@ main .sidebanner {
     gap: 0 1.6rem;
   }
 
+  /* Knappen ligger altid i række 7, så den står nederst i begge kort */
   .pris-kort {
     display: grid;
-    grid-row: span 6;
+    grid-row: span 7;
     grid-template-rows: subgrid;
     padding: 2.6rem 2rem;
+  }
+
+  .pris-kort .knap {
+    grid-row: 7;
+    align-self: end;
+  }
+  .pris-ekstra {
+    margin-top: 1.8rem;
   }
 }
 
 /* ============================================================
-   4. VÆLG DEN PRIS DER PASSER TIL DIG
-   Tre grønne kort på et creme-bånd.
+   4. SÆRPRISER OG FORLØB
+   Ekstra afsnit inde i de hvide kort, under prisen.
    ============================================================ */
 
-.prisvalg {
-  background-color: var(--creme);
+.pris-ekstra {
+  margin-bottom: 1.8rem;
 }
 
-.pris-gruppe {
-  display: grid;
-  gap: 1.2rem;
-  margin-top: 2rem;
-}
-
-.gruppe {
-  background-color: var(--salvie);
-  border-radius: 8px;
-  padding: 2rem 1.6rem;
-}
-
-.gruppe {
-  align-items: flex-start;
-  justify-items: start;
-  text-align: left;
-}
-
-.gruppe h3 {
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+/* Samme skrift som kortets overskrift ("Første gang") */
+.pris-ekstra h4 {
+  margin: 0 0 0.6rem;
   font-size: var(--fs-card);
-  margin: 0.3rem 0 0.8rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--tekst);
 }
 
-.gruppe p {
-  margin: 0.3rem 0;
-  font-size: var(--fs-small);
+.pris-kort h3 b,
+.pris-ekstra h4 b {
+  font-weight: inherit; /* ikke fed, så alle kortoverskrifter ligner "Første gang" */
 }
 
-.gruppe .pris-tal {
-  font-family: var(--font-overskrift);
-  font-size: var(--fs-pris);
-  font-weight: 600;
-  margin: 0.5rem 0 1rem;
+.pris-kort .pris-ekstra p {
+  margin: 0 0 0.9rem;
 }
 
-/* Lille note nederst i kortet med en tynd streg over */
-.gruppe .gruppe-note {
-  margin-top: 1rem;
-  padding-top: 0.9rem;
-  border-top: 1px solid rgba(90, 68, 50, 0.2);
-  font-size: var(--fs-note);
-}
-
-@media (min-width: 700px) {
-  .gruppe {
-    padding: 2.4rem 2rem;
-  }
-}
-
-/* Tre kort ved siden af hinanden fra 1000px – med SUBGRID.
-   Kortene har forskelligt indhold (nogle har to priser, andre kun én),
-   men de skal stå ens. Derfor har gridet 7 rækker: ikon, overskrift,
-   tekst, pris, tekst, pris og note. Hvert kort spænder over alle 7
-   rækker (grid-row: span 7) og låner dem med "grid-template-rows:
-   subgrid". Så står ikon, overskrift og priser på samme højde i alle
-   kort. Noten lægges i række 7 (nederst), så den altid står i bunden.
-   row-gap er 0, for luften styres af de enkelte elementers margin. */
-@media (min-width: 1000px) {
-  .pris-gruppe {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0 1.4rem;
-  }
-
-  .gruppe {
-    display: grid;
-    grid-row: span 7;
-    grid-template-rows: subgrid;
-  }
-
-  .gruppe .gruppe-note {
-    grid-row: 7;
-    align-self: end;
-  }
+.pris-ekstra p:last-child {
+  margin-bottom: 0;
 }
 
 /* ============================================================
@@ -409,53 +326,17 @@ main .sidebanner {
    7. FÆLLES
    ============================================================ */
 
-/* Sektionstitel med en tynd streg på hver side.
-   ::before og ::after er to tomme "streger" (flex: 1 = de fylder
-   resten af bredden), og teksten står imellem dem. */
+/* Sektionstitel: en helt almindelig h2 som på resten af sitet
+   (ingen store bogstaver, ingen ekstra afstand, ingen streg) */
 .linje-titel {
-  max-width: none; /* h2 har ellers max-width: 60ch, så titlen stod til venstre og stregerne blev korte */
-  display: flex;
-  align-items: center;
-  gap: 1.2rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  justify-content: flex-start;
-}
-
-.linje-titel::before,
-.linje-titel::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background-color: var(--bordeaux);
-  opacity: 0.45;
-}
-
-.linje-titel::before {
-  display: none;
-}
-
-/* Rundt logo-ikon øverst på priskortene */
-.kort-ikon {
-  width: 7rem;
-  height: 3.4rem;
-  background-image: url(../images/logoer/logo-ikon-blaa.png);
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: 56%;
-  margin-block: 1rem;
+  margin-bottom: 1.6rem;
 }
 
 @media (min-width: 700px) {
   .linje-titel {
-    gap: 2rem;
-    margin-bottom: 2.5rem;
+    margin-bottom: 2rem;
   }
 
-  .kort-ikon {
-    margin-bottom: 1.6rem;
-    width: 30%;
-  }
 }
 
 /* Tekst starter altid fra venstre (ingen centrerede "pyramider") */

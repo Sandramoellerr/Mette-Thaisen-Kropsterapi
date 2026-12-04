@@ -12,7 +12,7 @@
   <link rel="apple-touch-icon" href="images/favicon/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link
-    href="https://fonts.googleapis.com/css2?family=Nunito:wght@300..800&family=Nunito+Sans:ital,wght@0,300..800;1,300..800&family=Alex+Brush&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,300..800;1,300..800&family=Tangerine:wght@400;700&display=swap"
     rel="stylesheet">
   <!-- Fortæller CSS, at JavaScript virker (bruges til de rolige animationer) -->
   <script>document.documentElement.classList.add("js");</script>
@@ -25,13 +25,18 @@
   <header>
     <nav>
       <a href="index.html" class="logo">
-        <img src="images/logoer/logo-lockup-blaa.png" alt="Mette Thaisen - kropsterapi">
+        <img src="images/logoer/logo_mette.svg" alt="Mette Thaisen – kropsterapi">
       </a>
 
       <!-- Vises kun på computer, se css/base.css -->
       <div class="skrivebord-links">
         <a href="manuvision.html">Manuvisions kropsterapi</a>
-        <a href="forloeb.html">Ydelser og forløb</a>
+        <div class="menu-gruppe">
+          <a href="forloeb.html">Ydelser og forløb</a>
+          <div class="undermenu">
+            <a href="priser.html">Priser</a>
+          </div>
+        </div>
         <a href="om-mig.html">Om mig</a>
         <a href="kontakt.html">Kontakt</a>
       </div>
@@ -44,6 +49,7 @@
         <div class="menu-links">
           <a href="manuvision.html">Manuvisions kropsterapi</a>
           <a href="forloeb.html">Ydelser og forløb</a>
+          <a href="priser.html" class="undermenu-link">Priser</a>
           <a href="om-mig.html">Om mig</a>
           <a href="kontakt.html">Kontakt</a>
           <a href="https://system.easypractice.net/book/mette-thaisen-kropsterapi#choose-where" target="_blank"
@@ -96,8 +102,8 @@
     <!-- ====== BETINGELSER FOR AFBESTILLING ====== -->
     <section class="privatliv-afsnit">
       <h2>Betingelser for afbestilling</h2>
-      <p>Du kan altid afbestille en bestilt behandling – uden beregning, hvis det sker senest 24 timer før
-        behandlingens start. Ved afbestilling inden for 24 timer før behandlingens start, faktureres du det fulde
+      <p>Du kan altid afbestille en behandling uden beregning, hvis det sker senest 24 timer før
+        behandlingens start. Ved afbestilling inden for 24 timer før behandlingens start faktureres du det fulde
         beløb.</p>
     </section>
 
@@ -117,13 +123,6 @@
       <p>Du har også mulighed for at klage til Datatilsynet, hvis du er utilfreds med, hvordan dine personoplysninger
         behandles: <a href="https://www.datatilsynet.dk" target="_blank" rel="noopener">www.datatilsynet.dk</a>.</p>
     </section>
-    <!-- ====== BOOK-BÅND: ligger lige over galleriet ====== -->
-    <div class="book-band">
-      <h2>Klar til at starte dit forløb?</h2>
-      <p>Book din første tid, så finder vi sammen ud af, hvad din krop har brug for.</p>
-      <a href="https://system.easypractice.net/book/mette-thaisen-kropsterapi#choose-where" target="_blank"
-        rel="noopener" class="knap">Book din tid her</a>
-    </div>
 
     <!-- ====== GALLERI ====== -->
     <section class="galleri">
@@ -172,12 +171,12 @@
 
     <div class="footer-top">
       <div class="footer-logo">
-        <img src="images/logoer/logo-lockup-hvid.png" alt="Mette Thaisen - kropsterapi">
+        <img src="images/logoer/logo-lockup-hvid.png" alt="Mette Thaisen – kropsterapi">
       </div>
 
       <div class="footer-kontakt">
         <h2>Mette Thaisen</h2>
-        <p>Manuvision kropsterapeut</p>
+        <p>Manuvision-kropsterapeut</p>
         <p><a href="tel:+4551498012"><img src="images/ikoner/telefon-hvid.png" alt="">+45 51 49 80 12</a></p>
         <p class="footer-mail"><a href="mailto:mettethaisen@gmail.com"><img src="images/ikoner/mail-hvid.png"
               alt="">mettethaisen@gmail.com</a></p>
@@ -186,9 +185,9 @@
       <div class="footer-adresse">
         <h2>Find mig her</h2>
         <p>Strandvejen 226A,<br>3070 Snekkersten</p>
-                <p>Manuvision huset, Bernhard Bangs Allé 25, 2.&nbsp;sal, 2000&nbsp;Frederiksberg</p>
-                <p><a href="https://www.instagram.com/mettethaisenkropsterapi/" target="_blank" rel="noopener">Følg med
-            på Instagram <img src="images/ikoner/instagram-hvid.png" alt="mette insta"></a>
+        <p>Manuvision-huset, Bernhard Bangs Allé 25, 2.&nbsp;sal, 2000&nbsp;Frederiksberg</p>
+        <p><a href="https://www.instagram.com/mettethaisenkropsterapi/" target="_blank" rel="noopener">Følg med
+            på Instagram <img src="images/ikoner/instagram-hvid.png" alt="Instagram"></a>
         </p>
       </div>
 

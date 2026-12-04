@@ -25,7 +25,7 @@
   max-width: none;
   margin: 0;
   background-color: var(--salvie-lys);
-  padding: 4.5rem var(--sidepadding);
+  padding: var(--luft-sektion) var(--sidepadding);
 }
 
 /* Mobil: teksten skal vises FØR billedet, selvom billedet står
@@ -69,9 +69,18 @@
     order: 0;
   }
 
+  .om-intro {
+    padding-block: 3.5rem; /* lavere bånd */
+  }
+
   .om-intro figure {
-    flex: 0 0 36%;
-    max-width: 22rem; /* portrættet må ikke blive for stort på store skærme */
+    flex: 0 0 30%;
+    max-width: 16rem; /* lille portræt, så båndet ikke bliver for højt */
+  }
+
+  .om-intro figure img {
+    margin-top: 0;
+    aspect-ratio: 4 / 5;
   }
 
   .om-intro-tekst {
@@ -122,7 +131,6 @@
 }
 
 .certificering ul {
-  list-style: none;
   padding: 0;
   margin: 0;
 }
@@ -264,6 +272,26 @@ main .certificering h2 {
   }
 }
 
+/* Computer: fotogruppen er lige så høj som tekstspalten, så billedernes
+   bund flugter med bunden af "Book din tid her"-knappen */
+@media (min-width: 1000px) {
+  .historie .kort-indhold {
+    align-items: stretch;
+  }
+
+  .historie-billeder {
+    flex: 1;
+    grid-template-rows: 1fr 1fr;
+  }
+
+  .historie-billeder .historie-foto-2,
+  .historie-billeder .historie-foto-3 {
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 0;
+  }
+}
+
 /* ============================================================
    3a. HVEM KAN JEG HJÆLPER
    Enkel tekst-sektion – ingen billeder, bare god læsbarhed.
@@ -294,7 +322,7 @@ main .certificering h2 {
 .udmaerkelser {
   max-width: none;
   margin-block: 0;
-  padding-block: 4.5rem;
+  padding-block: var(--luft-sektion);
   padding-inline: var(--sidepadding);
   background-color: var(--lyseblaa);
   text-align: center;

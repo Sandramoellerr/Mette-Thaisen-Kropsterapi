@@ -15,37 +15,9 @@
    og @media (min-width: 700px) bygger ovenpå til tablet/computer.
    ============================================================ */
 
-/* ============================================================
-   1. ORD-BÅND UNDER HERO
-   Smalt, lyst bånd med få ord adskilt af prikker.
-   ============================================================ */
-
-.ord-baand {
-  list-style: none;
-  margin: 0;
-  padding: 1rem 1.8rem;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.3rem 1.2rem;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  font-size: var(--fs-label);
-  background-color: var(--creme);
-  color: var(--petroleum-moerk);
-}
-
-.ord-baand li + li::before {
-  content: "●";
-  font-size: 0.55em;
-  margin-right: 1.2rem;
-  vertical-align: middle;
-  opacity: 0.7;
-}
-
 /* Hero'en har selv 3.5rem luft under sig. Den trækkes tilbage her,
-   så båndet sidder helt op ad hero'en (og hero'en ikke skal røres). */
-.hero + .ord-baand {
+   så Om mig-båndet sidder helt op ad hero'en (og hero'en ikke skal røres). */
+main .hero + section {
   margin-top: -3.5rem;
 }
 
@@ -58,16 +30,13 @@
 main .om-mig-kort {
   max-width: none;
   margin: 0;
-  padding-block: 4.5rem;
+  padding-block: var(--luft-sektion);
   padding-inline: var(--sidepadding);
   background-color: var(--salvie-lys);
 }
 
-@media (min-width: 700px) {
-  main .om-mig-kort {
-    padding-block: 6.5rem;
-  }
-}
+/* Billedet har selv margin over og under, så båndet bruger den
+   almindelige sektionsluft – ellers bliver der for meget tomrum */
 
 /* Mobil: billede og tekst under hinanden (flex-direction: column) */
 .om-mig-kort .kort-indhold {
@@ -96,7 +65,7 @@ main .om-mig-kort {
 
 .om-mig-kort h2 {
   margin-top: 0;
-  margin-bottom: 0.6rem;
+  margin-bottom: 1.4rem;
 }
 
 /* Signaturen "— Mette" sættes ind EFTER afsnittet med ::after */
@@ -104,7 +73,6 @@ main .om-mig-kort {
   content: "— Kh Mette";
   display: block;
   margin-top: 1rem;
-  font-family: var(--font-overskrift);
   font-size: 1.25rem;
   color: var(--petroleum-moerk);
 }
@@ -140,13 +108,13 @@ main .om-mig-kort {
     order: 0;
   }
 
-  /* Billedet fylder 42% af bredden og er lige så højt som teksten
+  /* Billedet fylder 34% af bredden og er lige så højt som teksten
      (align-self: stretch), så de flugter i top og bund.
      contain: size gør, at billedets egen størrelse ikke påvirker
      rækkens højde – det er teksten, der bestemmer den.
      Marginerne (3rem/4rem) svarer til luften over og under teksten. */
   .om-mig-kort img {
-    flex: 0 0 42%;
+    flex: 0 0 34%;
     contain: size;
     align-self: stretch;
     margin: 3rem 0 4rem;
@@ -167,14 +135,14 @@ main .om-mig-kort {
 main .hjaelper-dig {
   max-width: none;
   margin-block: 0;
-  padding-block: 4.5rem;
+  padding-block: var(--luft-sektion);
   padding-inline: var(--sidepadding);
   background-color: var(--creme);
 }
 
 @media (min-width: 700px) {
   main .hjaelper-dig {
-    padding-block: 6.5rem;
+    padding-block: var(--luft-sektion-stor);
   }
 }
 
@@ -356,14 +324,14 @@ main .uforpligtende_samtale .samtale-indhold > * {
 #et-forloeb-hos-mig {
   max-width: none;
   margin-block: 0;
-  padding-block: 4.5rem;
+  padding-block: var(--luft-sektion);
   padding-inline: var(--sidepadding);
   background-color: var(--lyseblaa);
 }
 
 @media (min-width: 700px) {
   #et-forloeb-hos-mig {
-    padding-block: 6.5rem;
+    padding-block: var(--luft-sektion-stor);
   }
 }
 
@@ -394,14 +362,14 @@ main .uforpligtende_samtale .samtale-indhold > * {
 main .balance-teaser {
   max-width: none;
   margin-block: 0;
-  padding-block: 4.5rem;
+  padding-block: var(--luft-sektion);
   padding-inline: var(--sidepadding);
   background-color: var(--lyseblaa);
 }
 
 @media (min-width: 700px) {
   main .balance-teaser {
-    padding-block: 6.5rem;
+    padding-block: var(--luft-sektion-stor);
   }
 }
 
@@ -424,6 +392,37 @@ main .balance-teaser {
   margin-bottom: 0.6rem;
 }
 
+/* "balancen" har mistet balancen: hvert bogstav vipper og hopper lidt,
+   mere og mere mod slutningen af ordet */
+.ubalance span {
+  display: inline-block;
+}
+
+.ubalance span:nth-child(1) {
+  transform: rotate(-3deg);
+}
+.ubalance span:nth-child(2) {
+  transform: translateY(2px) rotate(4deg);
+}
+.ubalance span:nth-child(3) {
+  transform: translateY(-2px) rotate(-6deg);
+}
+.ubalance span:nth-child(4) {
+  transform: translateY(4px) rotate(7deg);
+}
+.ubalance span:nth-child(5) {
+  transform: translateY(-1px) rotate(-8deg);
+}
+.ubalance span:nth-child(6) {
+  transform: translateY(5px) rotate(11deg);
+}
+.ubalance span:nth-child(7) {
+  transform: translateY(-3px) rotate(-12deg);
+}
+.ubalance span:nth-child(8) {
+  transform: translateY(8px) rotate(18deg);
+}
+
 /* Signaturen under fotoet: skriveskrift i bordeaux (stadig et link til booking) */
 .bjaelke {
   display: block;
@@ -442,10 +441,10 @@ main .balance-teaser {
 .bjaelke h2 {
   margin: 0;
   max-width: none;
-  line-height: 1.3;
-  font-family: var(--font-skrift);
-  font-weight: 400;
-  font-size: clamp(1.6rem, 5vw, 2.2rem);
+  line-height: 1.1;
+  font-family: var(--font-skrift); /* Tangerine – håndskrift-signatur */
+  font-weight: 700;
+  font-size: clamp(2rem, 6vw, 2.6rem); /* Tangerine er lille, så den skal op i størrelse */
 }
 
 /* Linket peger op på siden (til "Et forløb hos mig" ovenfor), så det får

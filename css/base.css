@@ -9,7 +9,7 @@
   --creme: #f3efe7; /* sidens baggrund */
   --sand: #e9e2d3; /* lidt mørkere beige til bokse */
   --lyseblaa: #e4eef0; /* meget lys blå til bånd */
-  --salvie-lys: #bcd6c9;
+  --salvie-lys: #9dcac4;
   --salvie: #93b9a7;
   --petroleum: #5f8791;
   --petroleum-moerk: #3f5f68; /* footer og mørke bånd */
@@ -30,16 +30,16 @@
   --fs-note: 0.85rem; /* noter og små knapper */
   --fs-label: 0.75rem; /* små labels med store bogstaver */
   --fs-pris: 1.8rem; /* priser */
-  /* SKRIFTTYPER – ét sted for hele sitet.
-     Nunito (en blød, afrundet og rolig skrift) bruges ALLE steder –
-     overskrifter, brødtekst, menu og knapper – bare i forskellige
-     vægte (300-800). Kun de små underoverskrifter (labels med store
-     bogstaver) er sat i Nunito Sans, og signatur-båndet i skriveskrift. */
-  --font-tekst: "Nunito", "Nunito Sans", "Segoe UI", Arial, sans-serif;
-  --font-overskrift: var(--font-tekst);
-  --font-label: "Nunito Sans", "Segoe UI", Arial, sans-serif;
-  --font-skrift: "Alex Brush", cursive; /* kun signatur-båndet på forsiden */
-  --sidepadding: max(1.8rem, calc((100% - 73rem) / 2)); /* indhold i midterspalte, bånd i fuld bredde */
+  /* SKRIFTTYPER – kun to på hele sitet:
+     Source Sans 3: alt (brødtekst, overskrifter, menu, knapper, footer) – bare i
+     forskellige vægte, fx 400 normal, 500 overskrifter og 600-700 fed.
+     Tangerine: kun signaturen på forsiden. */
+  --font-tekst: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+  --font-skrift: "Tangerine", cursive; /* kun signatur-båndet på forsiden */
+  --sidepadding: max(1.8rem, calc((100% - 73rem) / 2));
+  /* Luft over og under hver sektion (samme værdi overalt) */
+  --luft-sektion: 5.5rem; /* mobil */
+  --luft-sektion-stor: 8.5rem; /* fra 700px */ /* indhold i midterspalte, bånd i fuld bredde */
 }
 
 /* Fra 700px (tablet og computer) er teksten lidt større */
@@ -100,11 +100,15 @@ body {
   background-color: var(--hvid);
 }
 
+/* Knapper arver ikke skriften af sig selv, så de får sidens skrift her */
+button {
+  font: inherit;
+}
+
 /* Overskrifter */
 h1,
 h2,
 h3 {
-  font-family: var(--font-overskrift);
   font-weight: 500;
   font-style: normal;
   line-height: 1.25;
@@ -131,15 +135,14 @@ h3 {
   }
 }
 
-/* De små underoverskrifter (labels over overskrifterne) er i Nunito Sans */
-.kicker,
-.udmaerkelser-kicker {
-  font-family: var(--font-label);
-}
-
-/* Ét fremhævet ord i en overskrift: fed, i samme brune farve som teksten */
-.ord-fremhaevet {
-  font-weight: 700;
+/* Fremhævede ord i brødteksten står i kursiv – ikke fed */
+.ord-fremhaevet,
+p b,
+p strong,
+li b,
+li strong {
+  font-weight: inherit;
+  font-style: italic;
 }
 
 /* Brødtekst */
@@ -179,7 +182,7 @@ main section,
 main .sidebanner {
   max-width: none;
   margin-block: 0;
-  padding-block: 4.5rem;
+  padding-block: var(--luft-sektion);
   padding-inline: var(--sidepadding);
 }
 
@@ -187,7 +190,7 @@ main .sidebanner {
 @media (min-width: 700px) {
   main section,
   main .sidebanner {
-    padding-block: 6.5rem;
+    padding-block: var(--luft-sektion-stor);
   }
 }
 
@@ -224,9 +227,16 @@ header nav {
   align-items: center;
 }
 
-/* Logoet er ét billede – vi sætter kun højden, bredden følger med */
+/* Logoet er ét billede (logo_mette.svg, skåret ud til selve logoet) – vi sætter
+   kun højden, bredden følger med. Lidt mindre på mobil, så headeren ikke fylder så meget. */
 .logo img {
-  height: 90px;
+  height: 66px;
+}
+
+@media (min-width: 700px) {
+  .logo img {
+    height: 90px;
+  }
 }
 
 /* <details> i menuen nulstilles, så de ikke får den sandfarvede
@@ -281,6 +291,14 @@ header nav details {
 .menu-links a {
   text-decoration: none;
   color: var(--tekst);
+}
+
+/* Priser står som et underpunkt under "Ydelser og forløb" i mobilmenuen */
+.menu-links .undermenu-link {
+  margin-top: -0.4rem;
+  padding-left: 0.9rem;
+  border-left: 2px solid var(--salvie-lys);
+  font-size: 0.92em;
 }
 
 .menu-links a:hover {
@@ -353,7 +371,7 @@ header nav details {
   .skrivebord-links a {
     text-decoration: none;
     color: var(--tekst);
-    font-size: 0.78rem;
+    font-size: 0.9rem;
     text-transform: uppercase; /* små store bogstaver med luft imellem */
     letter-spacing: 0.1em;
     white-space: nowrap;
@@ -361,6 +379,70 @@ header nav details {
 
   .skrivebord-links a:hover {
     color: var(--bordeaux);
+  }
+
+  /* Undermenu: "Priser" ligger under "Ydelser og forløb" og folder ned
+     fra headerens underkant, når man peger på (eller tabber til) punktet */
+  .menu-gruppe {
+    position: static; /* panelet placeres i forhold til headeren */
+  }
+
+  /* Linket ligger ovenpå den usynlige bro (z-index over undermenuens 20),
+     så man stadig kan klikke på "Ydelser og forløb" */
+  .menu-gruppe > a {
+    position: relative;
+    z-index: 21;
+  }
+
+  .menu-gruppe > a::after {
+    content: "▾";
+    display: inline-block;
+    margin-left: 0.35rem;
+    font-size: 0.7em;
+    transition: transform 0.25s ease;
+  }
+
+  .menu-gruppe:hover > a::after,
+  .menu-gruppe:focus-within > a::after {
+    transform: rotate(180deg);
+  }
+
+  .undermenu {
+    position: absolute;
+    top: 100%; /* lige i headerens underkant */
+    margin-left: -1.4rem; /* venstre kant følger menupunktet (left: auto) */
+    z-index: 20;
+    visibility: hidden;
+    clip-path: inset(-5rem 0 100% 0); /* skjult: "rullet op" */
+    transition:
+      clip-path 0.3s ease,
+      visibility 0.3s;
+  }
+
+  /* usynlig bro op til menupunktet, så menuen ikke lukker på vej ned */
+  .undermenu::before {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    right: 0;
+    height: 4.5rem;
+  }
+
+  .menu-gruppe:hover .undermenu,
+  .menu-gruppe:focus-within .undermenu {
+    visibility: visible;
+    clip-path: inset(-5rem 0 -1rem 0); /* folder ned (broen opad må ikke klippes væk) */
+  }
+
+  .undermenu a {
+    display: block;
+    min-width: 11rem;
+    padding: 0.9rem 1.4rem 1rem;
+    background-color: var(--creme);
+    border: 1px solid rgba(63, 95, 104, 0.15);
+    border-top: none; /* hænger sammen med headeren */
+    border-radius: 0 0 6px 6px;
   }
 
   .book-knap-desktop {
@@ -383,7 +465,7 @@ header nav details {
   }
 
   .skrivebord-links a {
-    font-size: 0.82rem;
+    font-size: 0.95rem;
   }
 }
 
@@ -845,7 +927,6 @@ footer {
 }
 
 footer h2 {
-  font-family: var(--font-label);
   font-size: 0.95rem;
   font-weight: 800;
   letter-spacing: 0.14em;
@@ -1042,10 +1123,10 @@ main .galleri {
    Uden JavaScript er alt bare synligt fra start. */
 .js .reveal {
   opacity: 0;
-  transform: translateY(22px);
+  transform: translateY(10px); /* diskret: kun en lille bevægelse */
   transition:
-    opacity 1s ease,
-    transform 1s ease;
+    opacity 0.8s ease,
+    transform 0.8s ease;
 }
 
 .js .reveal.synlig {
@@ -1056,8 +1137,8 @@ main .galleri {
 /* Kort/bokse i en gruppe kommer lidt efter hinanden */
 .js .reveal-barn {
   opacity: 0; /* kun toning, ingen bevægelse – så kortene altid står på linje */
-  transition: opacity 0.9s ease;
-  transition-delay: calc(var(--nr, 0) * 0.12s);
+  transition: opacity 0.8s ease;
+  transition-delay: calc(var(--nr, 0) * 0.08s);
 }
 
 .js .reveal-barn.synlig {
@@ -1156,7 +1237,7 @@ summary:focus-visible {
   background-color: var(--creme);
   max-width: none;
   margin-block: 0;
-  padding-block: 4.5rem;
+  padding-block: var(--luft-sektion);
   padding-inline: var(--sidepadding);
 }
 
@@ -1169,6 +1250,21 @@ summary:focus-visible {
   font-style: italic;
   color: var(--petroleum-moerk);
   margin-bottom: 2rem;
+}
+
+/* Linje under kortene: stjerner, bedømmelse og link til Google */
+.google-anmeldelser {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1rem;
+  max-width: none;
+  margin: 2rem 0 0;
+}
+
+.google-stjerner {
+  color: var(--petroleum);
+  letter-spacing: 0.1em;
 }
 
 /* pilene vises kun på computer (se media query nedenfor) */
@@ -1360,7 +1456,8 @@ summary:focus-visible {
 .kontakt-foto,
 .book-foto,
 .hvorfor-billede,
-.tryg-rum img {
+.tryg-rum img,
+.historie-foto {
   transition:
     transform 0.9s ease,
     box-shadow 0.6s ease;
@@ -1375,52 +1472,82 @@ summary:focus-visible {
 .kontakt-foto:hover,
 .book-foto:hover,
 .hvorfor-billede:hover,
-.tryg-rum img:hover {
+.tryg-rum img:hover,
+.historie-foto:hover {
   transform: scale(1.025);
+}
+
+/* ============================================================
+   11a. FLERE ROLIGE EFFEKTER
+   Langsomme, bløde overgange – intet der hopper eller blinker.
+   ============================================================ */
+
+/* Menupunkter: farven glider blødt, og en tynd streg vokser frem
+   fra venstre under det punkt, man peger på */
+@media (min-width: 700px) {
+  .skrivebord-links > a,
+  .menu-gruppe > a {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0 1px;
+    padding-bottom: 3px;
+    transition:
+      color 0.4s ease,
+      background-size 0.5s ease;
+  }
+
+  .skrivebord-links > a:not([aria-current]):hover,
+  .menu-gruppe > a:not([aria-current]):hover {
+    background-size: 100% 1px;
+  }
+}
+
+/* Tekst-links ("Læs mere om mig" osv.): farve og streg skifter blødt */
+.tekst-link,
+main details summary {
+  transition:
+    color 0.4s ease,
+    border-color 0.4s ease;
+}
+
+/* "Læs mere": teksten toner roligt frem, når den foldes ud */
+details[open] > :not(summary) {
+  animation: rolig-frem 0.6s ease;
+}
+
+@keyframes rolig-frem {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Galleriet nederst: billedet, man peger på, bliver en anelse lysere */
+.karrusel-spor img {
+  transition: filter 0.6s ease;
+}
+
+.karrusel-spor img:hover {
+  filter: brightness(1.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  details[open] > :not(summary) {
+    animation: none;
+  }
+
+  .historie-foto:hover {
+    transform: none;
+  }
 }
 
 /* ============================================================
    12. DETALJER: BORDEAUX STREG OG LOGO-IKON
    To små detaljer, der går igen på tværs af siderne:
-   - en kort bordeaux streg over teksten (kun på forsiden)
-   - logo-ikonet (i logoets egne farver) som en stor detalje i højre side af de tekst-bånd,
-     der ellers er tomme (kun på computer)
    ============================================================ */
 
-/* Den korte bordeaux streg står kun over teksten på forsiden ("Lad os tage en snak") */
-.samtale-indhold::before {
-  content: "";
-  display: block;
-  width: 3.5rem;
-  height: 3px;
-  margin-bottom: 1.4rem;
-  background-color: var(--bordeaux);
-  border-radius: 2px;
-}
-
-@media (min-width: 1000px) {
-  main .uforpligtende_samtale,
-  .kontakt-intro,
-  .privatliv-intro,
-  .betingelser {
-    position: relative;
-    overflow: hidden;
-  }
-
-  main .uforpligtende_samtale::after,
-  .kontakt-intro::after,
-  .privatliv-intro::after,
-  .betingelser::after {
-    content: "";
-    position: absolute;
-    top: 50%;
-    right: max(2.5rem, calc((100% - 73rem) / 2));
-    width: 10rem;
-    height: 10.8rem;
-    transform: translateY(-50%);
-    /* logoets figur i de rigtige farver: bordeaux streger og petroleum figur */
-    background: url(../images/logoer/logo-ikon-farve.png) center / contain no-repeat;
-    pointer-events: none;
-    margin-right: 9rem;
-  }
-}

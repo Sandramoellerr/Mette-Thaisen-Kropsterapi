@@ -129,3 +129,44 @@ document.querySelectorAll(".udtalelser").forEach(function (sektion) {
   window.addEventListener("resize", opdater);
   opdater();
 });
+
+/* --- 5. Rolig scrolleffekt: billederne glider en anelse langsommere ---
+   Når man scroller, flyttes de store billeder op til ±18px i forhold til
+   resten af siden. Det giver en blød dybde uden at noget hopper.
+   Vi bruger CSS-egenskaben "translate" (ikke "transform"), så billedernes
+   bløde zoom ved hover stadig virker. Kun på computer og tablet, og ikke
+   hvis brugeren har bedt om mindre bevægelse. */
+(function () {
+  if (mindreBevaegelse || !window.matchMedia("(min-width: 700px)").matches) return;
+
+  const billeder = document.querySelectorAll(
+    ".kort-billede, .balance-teaser img, .hvorfor-billede, .tryg-rum img, .book-foto, .historie-foto"
+  );
+  if (!billeder.length) return;
+
+  const STYRKE = 18; // største forskydning i px
+  let venter = false;
+
+  function opdater() {
+    venter = false;
+    const hoejde = window.innerHeight;
+    billeder.forEach(function (billede) {
+      const boks = billede.getBoundingClientRect();
+      if (boks.bottom < 0 || boks.top > hoejde) return; // kun billeder på skærmen
+      // -1 når billedet er i bunden af skærmen, +1 når det er i toppen
+      const placering = (hoejde / 2 - (boks.top + boks.height / 2)) / (hoejde / 2 + boks.height / 2);
+      billede.style.translate = "0 " + (placering * STYRKE).toFixed(1) + "px";
+    });
+  }
+
+  function vedScroll() {
+    if (!venter) {
+      venter = true;
+      requestAnimationFrame(opdater);
+    }
+  }
+
+  window.addEventListener("scroll", vedScroll, { passive: true });
+  window.addEventListener("resize", vedScroll);
+  opdater();
+})();

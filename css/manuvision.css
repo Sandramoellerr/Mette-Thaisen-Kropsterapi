@@ -189,11 +189,15 @@
 }
 
 @media (min-width: 1000px) {
+  /* Rækker: tom (1fr) – overskrift – afsnit – afsnit – tom (1fr).
+     Billedet er højere end teksten, og den ekstra højde lægges i de to
+     tomme rækker. Så står teksten samlet og centreret ud for billedet,
+     i stedet for at der kommer store huller mellem afsnittene. */
   .hvorfor-manuvision {
     grid-template-columns: 1.25fr 1fr;
+    grid-template-rows: 1fr auto auto auto 1fr;
     column-gap: 5rem;
     row-gap: 1.4rem;
-    align-content: center;
   }
 
   .hvorfor-manuvision h2,
@@ -201,9 +205,13 @@
     grid-column: 1;
   }
 
+  .hvorfor-manuvision h2 { grid-row: 2; }
+  .hvorfor-manuvision p:nth-of-type(1) { grid-row: 3; }
+  .hvorfor-manuvision p:nth-of-type(2) { grid-row: 4; }
+
   .hvorfor-billede {
     grid-column: 2;
-    grid-row: 1 / span 3;
+    grid-row: 1 / -1;
     align-self: center;
     justify-self: end;
     max-width: 26rem;

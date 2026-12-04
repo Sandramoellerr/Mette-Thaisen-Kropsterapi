@@ -22,7 +22,7 @@
   text-align: left;
   max-width: none;
   margin: 0;
-  padding-block: 5rem;
+  padding-block: var(--luft-sektion);
   padding-inline: var(--sidepadding);
   background-color: var(--salvie-lys);
 }
@@ -44,7 +44,7 @@
 
 @media (min-width: 700px) {
   .kontakt-intro {
-    padding-block: 6.5rem;
+    padding-block: var(--luft-sektion-stor);
   }
 }
 
